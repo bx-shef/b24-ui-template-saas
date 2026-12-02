@@ -35,9 +35,9 @@ useSeoMeta({
 })
 
 if (post.value.image?.src) {
-  useSeoMeta({ ogImage: post.value.image.src })
+  useSeoMeta({ ogImage: new URL(post.value.image.src, 'https://saas.templates.bx-shef.by').href })
 } else {
-  useSeoMeta({ ogImage: 'https://saas.templates.bx-shef.by/og.png' })
+  defineOgImage('Saas', { title, description, headline: 'Блог' })
 }
 </script>
 

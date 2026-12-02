@@ -26,6 +26,7 @@ const items = ref([
     value: '1',
   },
 ])
+defineOgImage('Saas', { title, description, headline: 'Тарифы' })
 </script>
 
 <template>
@@ -48,48 +49,21 @@ const items = ref([
     </B24PageHero>
 
     <B24Container>
-      <div class="grid gap-5 md:grid-cols-3">
-        <B24PageCard
-          v-for="plan in page.plans"
-          :key="plan.title"
-          :title="plan.title"
-          :description="plan.description"
-          :class="{ 'ring-2 ring-blue-500': plan.highlight }"
-        >
-          <p class="text-3xl font-semibold">
-            {{ isYearly === '1' ? plan.price.year : plan.price.month }}
-            <small class="text-sm">{{
-              isYearly === '1' ? '/год' : '/мес'
-            }}</small>
-          </p>
-          <ul class="space-y-2">
-            <li v-for="feature in plan.features" :key="feature">
-              ✓ {{ feature }}
-            </li>
-          </ul>
-          <template #footer
-            ><B24Button
-              :label="plan.button.label"
-              :to="{
-                path: '/signup',
-                query: {
-                  plan: plan.title,
-                  cycle: isYearly === '1' ? 'year' : 'month',
-                },
-              }"
-              color="air-primary"
-              @click="trackAction('plan_select')"
-          /></template>
-        </B24PageCard>
-      </div>
+      <B24PricingPlans scale>
+        <B24PricingPlan
+v-for="plan in page.plans" :key="plan.title"
+          :title="plan.title" :description="plan.description" :features="plan.features" :highlight="plan.highlight"
+          :price="isYearly === '1' ? plan.price.year : plan.price.month" :billing-cycle="isYearly === '1' ? '/год' : '/мес'"
+          :button="{ label: plan.button.label, color: 'air-primary', to: { path: '/signup', query: { plan: plan.title, cycle: isYearly === '1' ? 'year' : 'month' } }, onClick: () => trackAction('plan_select') }" />
+      </B24PricingPlans>
     </B24Container>
 
     <B24PageSection :title="page.logos.title">
-      <div class="flex flex-wrap justify-center gap-8 text-xl font-semibold">
+      <B24PageLogos>
         <span v-for="service in page.logos.icons" :key="service">{{
           service
         }}</span>
-      </div>
+      </B24PageLogos>
     </B24PageSection>
 
     <B24PageSection :title="page.faq.title" :description="page.faq.description">

@@ -1,9 +1,10 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/content', '@bxshefby/b24ui-nuxt'],
+  modules: ['@nuxt/image', 'nuxt-og-image', '@vueuse/nuxt', '@nuxt/content', '@bxshefby/b24ui-nuxt'],
   content: {
     database: { type: 'sqlite', filename: '/tmp/b24-saas-content.sqlite' },
     experimental: { sqliteConnector: 'native' },
   },
+  nitro: { prerender: { routes: ['/'], crawlLinks: true, ignore: ['/signup', '/login'] } },
   routeRules: {
     '/docs': { redirect: '/docs/getting-started' },
     '/docs/first-visit': { redirect: '/docs/getting-started' },
@@ -11,6 +12,8 @@ export default defineNuxtConfig({
     '/docs/completion': { redirect: '/docs/essentials/prose-components' },
   },
   b24ui: { content: true, prose: true },
+  ogImage: { zeroRuntime: true, defaults: { width: 1200, height: 630 }, fontSubsets: ['latin', 'cyrillic'] },
+  site: { url: 'https://saas.templates.bx-shef.by', name: 'Маршрут · Выездной сервис' },
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },

@@ -2,7 +2,6 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 
 const route = useRoute()
-const { active, end } = useDemoSession()
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
@@ -61,17 +60,11 @@ const items = computed(() => [
 
     <template #right>
       <B24ColorModeButton />
-      <B24Button
-        v-if="active"
-        label="Выйти из демо"
-        color="air-secondary"
-        @click="end"
-      />
+
 
       <B24ContentSearchButton :collapsed="true" aria-label="Поиск по сайту" />
 
       <B24Button
-        v-if="!active"
         color="air-tertiary-no-accent"
         to="/login"
         label="Вход"
@@ -79,7 +72,6 @@ const items = computed(() => [
       />
 
       <B24Button
-        v-if="!active"
         label="Войти"
         color="air-tertiary-no-accent"
         to="/login"
@@ -87,7 +79,6 @@ const items = computed(() => [
       />
 
       <B24Button
-        v-if="!active"
         label="Регистрация"
         color="air-primary"
         class="hidden lg:inline-flex"
@@ -106,13 +97,12 @@ const items = computed(() => [
       <template v-if="isDocs">
         <B24Separator class="my-6" />
 
-        <GuideNavigation :navigation="navigation ?? []" highlight />
+        <B24ContentNavigation :navigation="navigation ?? []" highlight />
       </template>
 
       <B24Separator class="my-6" />
 
       <B24Button
-        v-if="!active"
         label="Войти"
         color="air-tertiary-no-accent"
         to="/login"
@@ -120,7 +110,6 @@ const items = computed(() => [
         class="mb-3"
       />
       <B24Button
-        v-if="!active"
         label="Регистрация"
         color="air-primary"
         to="/signup"

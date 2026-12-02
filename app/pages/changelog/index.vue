@@ -15,6 +15,7 @@ useSeoMeta({
   description,
   ogDescription: description,
 })
+defineOgImage('Saas', { title, description, headline: 'Обновления' })
 </script>
 
 <template>
@@ -27,16 +28,11 @@ useSeoMeta({
     />
 
     <B24PageBody>
-      <ol
-        class="mx-auto max-w-3xl space-y-9 border-s border-(--ui-color-base-30) ps-6"
-      >
-        <li v-for="version in versions" :key="version.path">
-          <time>{{ new Date(version.date).toLocaleDateString('ru-RU') }}</time>
-          <B24PageCard :title="version.title" :description="version.description"
-            ><ContentRenderer :value="version"
-          /></B24PageCard>
-        </li>
-      </ol>
+      <B24ChangelogVersions><B24ChangelogVersion
+v-for="version in versions" :key="version.path"
+      :title="version.title" :description="version.description" :date="version.date">
+      <template #body><ContentRenderer :value="version" /></template>
+    </B24ChangelogVersion></B24ChangelogVersions>
     </B24PageBody>
   </B24Container>
 </template>

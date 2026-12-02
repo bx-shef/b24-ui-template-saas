@@ -29,6 +29,7 @@ useSeoMeta({
   ogDescription: description
 })
 
+defineOgImage('Saas', { title, description, headline: 'Документация' })
 </script>
 
 <template>

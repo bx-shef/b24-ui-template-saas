@@ -17,7 +17,7 @@ const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
                 <B24ContentSearchButton :collapsed="false" />
               </template>
 
-              <GuideNavigation
+              <B24ContentNavigation
                 :navigation="navigation ?? []"
                 highlight
               />

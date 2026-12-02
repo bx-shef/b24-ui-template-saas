@@ -10,3 +10,10 @@
 
 
 .prose :is(h2,h3) {scroll-margin-top:5rem}
+
+@font-face {
+  font-family: 'Template Inter';
+  src: url('/fonts/InterVariable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+}

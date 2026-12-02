@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{ label: string; plan?: string; signup?: boolean }>()
 const emit = defineEmits<{ complete: [] }>()
-const { start } = useDemoSession()
+const toast = useToast()
 const fields = computed(() => [
   ...(props.signup
     ? [{ name: 'name', type: 'text' as const, label: 'Имя в демо', autocomplete: 'off' }]
@@ -15,27 +15,18 @@ const fields = computed(() => [
           name: 'remember',
           type: 'checkbox' as const,
           variant: 'list' as const,
-          label: 'Запомнить демосеанс на этом устройстве'
+          label: 'Запомнить меня'
         }
       ])
 ])
 const result = ref('')
-const recovery = ref(false)
-const recoveryEmail = ref('')
-const recoveryDone = ref(false)
-function complete(event: { data: Record<string, unknown> }) {
-  if (result.value) return
-  start(event.data.remember === true)
-  result.value = 'Демосеанс открыт. Данные остались в браузере.'
+function complete() {
+  result.value = 'Форма заполнена. Для создания учётной записи подключите сервис авторизации.'
   emit('complete')
 }
 const providers = ['Google', 'GitHub'].map((provider) => ({
-  label: provider + ' · демо',
-  onClick: () => {
-    start()
-    result.value = 'Демосеанс через ' + provider + ' открыт локально.'
-    emit('complete')
-  }
+  label: provider,
+  onClick: () => toast.add({ title: provider, description: 'Пример входа через ' + provider })
 }))
 function validate(values: Record<string, unknown>) {
   const errors = []
@@ -62,33 +53,10 @@ function validate(values: Record<string, unknown>) {
     @input="result = ''"
     @submit="complete"
   >
-    <template v-if="!signup" #password-hint
-      ><B24Button
-        type="button"
-        label="Забыли пароль?"
-        size="xs"
-        color="air-tertiary-no-accent"
-        @click="recovery = !recovery"
-    /></template>
+    <template v-if="!signup" #password-hint><B24Link to="/">Забыли пароль?</B24Link></template>
+    <template #footer
+      ><p>Продолжая, вы принимаете <B24Link to="/">условия использования</B24Link>.</p></template
+    >
   </B24AuthForm>
-  <section v-if="recovery" aria-label="Восстановление доступа">
-    <form class="grid gap-2" @submit.prevent="recoveryDone = true">
-      <label
-        >Email для восстановления
-        <B24Input
-          v-model="recoveryEmail"
-          type="email"
-          required
-          @update:model-value="recoveryDone = false"
-      /></label>
-      <B24Button type="submit" label="Проверить восстановление" />
-      <p v-if="recoveryDone" role="status">
-        Демо-запрос проверен. Для отправки письма нужен сервис авторизации.
-      </p>
-    </form>
-  </section>
-  <template v-if="result">
-    <p role="status">{{ result }}</p>
-    <B24Button to="/" label="Открыть диспетчерскую" color="air-primary" />
-  </template>
+  <p v-if="result" role="status">{{ result }}</p>
 </template>

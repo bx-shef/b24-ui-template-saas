@@ -15,6 +15,7 @@ useSeoMeta({
   description,
   ogDescription: description,
 })
+defineOgImage('Saas', { title, description, headline: 'Блог' })
 </script>
 
 <template>
@@ -27,35 +28,11 @@ useSeoMeta({
     />
 
     <B24PageBody>
-      <B24PageGrid>
-        <B24PageCard
-          v-for="(post, index) in posts"
-          :key="post.path"
-          :description="post.description"
-          :orientation="index === 0 ? 'horizontal' : 'vertical'"
-          class="relative"
-          :class="{ 'col-span-full': index === 0 }"
-        >
-          <template #title
-            ><NuxtLink :to="post.path" class="after:absolute after:inset-0">{{
-              post.title
-            }}</NuxtLink></template
-          >
-          <template #header
-            ><img
-              :src="post.image.src"
-              alt=""
-              class="aspect-video w-full object-cover rounded-lg"
-              loading="lazy"
-          ></template>
-          <template #footer
-            ><span
-              >{{ post.badge.label }} ·
-              {{ new Date(post.date).toLocaleDateString('ru-RU') }}</span
-            ></template
-          >
-        </B24PageCard>
-      </B24PageGrid>
+      <B24BlogPosts><B24BlogPost
+v-for="(post, index) in posts" :key="post.path"
+      :title="post.title" :description="post.description" :to="post.path" :date="post.date"
+      :authors="post.authors" :badge="post.badge.label" :image="post.image"
+      :orientation="index === 0 ? 'horizontal' : 'vertical'" :class="{ 'col-span-full': index === 0 }" /></B24BlogPosts>
     </B24PageBody>
   </B24Container>
 </template>
