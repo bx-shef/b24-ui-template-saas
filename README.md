@@ -1,31 +1,46 @@
-# Bitrix24 UI · saas
+# SaaS · Битрикс24 UI
 
-Самостоятельный шаблон на Node.js 24 и `@bxshefby/b24ui-nuxt@2.16.1`. Демонстрационный сценарий работает с локальными данными и без настроек портала.
+[![SaaS — готовый шаблон приложения](screenshots/readme-cover.webp)](https://saas.templates.bx-shef.by/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://saas.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-saas.git
+cd b24-ui-template-saas
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. 
+
+Русскоязычный порт SaaS из Nuxt UI. В примере сервисная компания выбирает тариф, проверяет форму регистрации и ведёт базу знаний для выездных мастеров. [Демо](https://saas.templates.bx-shef.by/) · [Upstream в закреплённой ревизии](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
+
+![Главная страница](screenshots/desktop.png)
+
+На главной доступны обзорное видео, разделы возможностей, сценарии работы и регистрация. В разделе тарифов переключите расчёт с месяца на год и выберите бригаду. Форма получит выбранный тариф и период. Регистрация и вход проверяют заполнение полей. Кнопки Google и GitHub показывают уведомление, как в исходном шаблоне. Ссылка «Забыли пароль?» ведёт на главную. Для реальных аккаунтов, рассылок и биллинга подключите серверные сервисы.
+
+Документация хранится в Markdown. Поиск находит отдельные разделы внутри статей. Например, введите «гарантии», откройте результат и проверьте порядок закрытия выезда. В блоге шесть материалов, в журнале изменений десять записей. [Документация](https://saas.templates.bx-shef.by/docs) · [Блог](https://saas.templates.bx-shef.by/blog) · [Обновления](https://saas.templates.bx-shef.by/changelog)
+
+## Запуск
+
+Node.js 24 и npm. Nuxt Content загружает коллекции в SQLite. Docker-сборка работает от пользователя Node, временная база контента находится в `/tmp`.
 
 ```sh
 npm ci
-npm run lint
-npm run build
-npm run typecheck
-npm run preview
+npm run dev
 ```
 
-Для разработки используйте `npm run dev`. Production-сервер также запускается командой `node .output/server/index.mjs`.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+node .output/server/index.mjs
+```
 
-## Сценарий
+## Устройство шаблона
 
-Выберите тариф и проверьте регистрацию с тестовыми данными. В меню доступны документация, блог, история изменений и проверка входа.
+Маршруты, макеты, типы коллекций и структура маркетинговой страницы перенесены из upstream. Используются B24PageHero, B24PageSection, B24PageCard, B24PageCTA, B24AuthForm, B24ContentSearch и другие компоненты B24. Тарифы используют B24PricingPlans и B24PricingPlan, блог — B24BlogPosts и B24BlogPost, журнал обновлений — B24ChangelogVersions и B24ChangelogVersion. Дерево документации выводит B24ContentNavigation. Эти компоненты входят в Битрикс24 UI 2.19.0.
 
-## Источники для сверки
-
-- [nuxt-ui-templates/saas @68a523f](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
-
-## Предпросмотр
-
-![SaaS · Nuxt · Bitrix24 UI](screenshots/desktop.png)
-
-[Мобильный экран](screenshots/mobile.png)
-
-## Ресурсы BX-SHEF
-
-[Bitrix24 UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
+[Снимок мобильного экрана](screenshots/mobile.png) · [Шаблоны](https://b24-ui.bx-shef.by/templates/) · [Библиотека UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/)

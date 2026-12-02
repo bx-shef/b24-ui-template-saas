@@ -14,15 +14,22 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@bitrix24/b24icons-vue": "2.0.8",
+    "@bxshefby/b24ui-nuxt": "2.19.0",
+    "@nuxt/content": "3.17.0",
+    "@nuxt/image": "2.2.1",
+    "@takumi-rs/core": "2.22.1",
+    "@vueuse/nuxt": "14.4.0",
     "nuxt": "4.7.0",
-    "@bxshefby/b24ui-nuxt": "2.16.1",
+    "nuxt-og-image": "7.0.7",
+    "tailwindcss": "4.3.5",
     "vue": "3.5.46",
-    "tailwindcss": "4.3.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "typescript": "6.0.3",
-    "vue-tsc": "3.3.11",
     "@nuxt/eslint-config": "1.17.0",
-    "eslint": "10.15.0"
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.11"
   }
 }

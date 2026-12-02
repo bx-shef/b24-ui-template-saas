@@ -1,2 +1,19 @@
-@import "tailwindcss";
-@import "@bxshefby/b24ui-nuxt";
+@import 'tailwindcss';
+@import '@bxshefby/b24ui-nuxt';
+
+@layer base {
+  body {
+    background-color: var(--ui-color-bg-content-primary);
+    color: var(--ui-color-base-1);
+  }
+}
+
+
+.prose :is(h2,h3) {scroll-margin-top:5rem}
+
+@font-face {
+  font-family: 'Template Inter';
+  src: url('/fonts/InterVariable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+}

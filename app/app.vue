@@ -1,23 +1,57 @@
 <script setup lang="ts">
-useColorMode()
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
+const route = useRoute()
+const canonical = computed(() => 'https://saas.templates.bx-shef.by' + route.path)
+useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
+useSeoMeta({ ogUrl: () => canonical.value })
+const colorMode = useColorMode()
 
-const links = [
-  { to: '/', label: 'Тарифы' },
-  { to: '/docs', label: 'Документация' },
-  { to: '/blog', label: 'Блог' },
-  { to: '/changelog', label: 'История изменений' },
-  { to: '/login', label: 'Вход' },
-  { to: '/signup', label: 'Регистрация' }
-]
+const color = computed(() => colorMode.value === 'dark' ? '#020618' : 'white')
+
+useHead({
+  meta: [
+    { charset: 'utf-8' },
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    { key: 'theme-color', name: 'theme-color', content: color }
+  ],
+  link: [
+    { rel: 'icon', href: '/favicon.ico' }
+  ],
+  htmlAttrs: {
+    lang: 'ru'
+  }
+})
+
+useSeoMeta({
+  titleTemplate: '%s · Маршрут',
+  twitterCard: 'summary_large_image'
+})
+
+const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'), {
+  transform: data => data.find(item => item.path === '/docs')?.children || []
+})
+const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSections('docs'), {
+  server: false
+})
+
+provide('navigation', navigation)
 </script>
 
 <template>
-  <B24App>
-    <B24Container class="py-4">
-      <nav aria-label="Разделы" class="flex flex-wrap gap-2">
-        <B24Button v-for="link in links" :key="link.to" v-bind="link" />
-      </nav>
-    </B24Container>
-    <NuxtPage />
+  <B24App :locale="ru">
+    <NuxtLoadingIndicator />
+
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+
+    <ClientOnly>
+      <LazyB24ContentSearch
+        :files="files ?? []"
+        :navigation="navigation ?? []"
+        :links="navLinks"
+        placeholder="Поиск по документации"
+      />
+    </ClientOnly>
   </B24App>
 </template>
