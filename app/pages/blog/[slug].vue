@@ -6,6 +6,14 @@ const entry = computed(() => {
   if (!item) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
   return item
 })
+const surround = computed(() => {
+  const index = stories.indexOf(entry.value)
+  return [stories[index - 1], stories[index + 1]].map((item) =>
+    item
+      ? { title: item.title, description: item.description, path: '/blog/' + item.slug }
+      : { title: 'Все статьи', path: '/blog' }
+  )
+})
 useHead(() => ({
   script: [
     {
@@ -46,10 +54,9 @@ useSeoMeta({
             class="justify-self-start"
             label="Открыть регламент"
             :to="'/docs/' + entry.guide"
-            color="air-primary"
-          />
-          <B24Link to="/blog">Все статьи</B24Link></B24PageBody
-        >
+            color="air-primary" />
+          <B24ContentSurround :surround="surround"
+        /></B24PageBody>
       </div>
     </B24Page>
   </B24Container>

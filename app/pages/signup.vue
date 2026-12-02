@@ -18,6 +18,7 @@ useSeoMeta({
       Период расчёта — {{ route.query.cycle === 'year' ? 'год' : 'месяц' }}.
     </p>
     <DemoAccountForm
+      signup
       label="Проверить регистрацию"
       :plan="plan"
       @complete="trackAction('demo_signup_complete')"

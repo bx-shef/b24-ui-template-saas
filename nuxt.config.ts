@@ -1,5 +1,6 @@
 export default defineNuxtConfig({
   modules: ['@bxshefby/b24ui-nuxt'],
+  b24ui: { content: true, prose: false },
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },

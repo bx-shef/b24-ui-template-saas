@@ -6,6 +6,14 @@ const entry = computed(() => {
   if (!item) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
   return item
 })
+const surround = computed(() => {
+  const index = guides.indexOf(entry.value)
+  return [guides[index - 1], guides[index + 1]].map((item) =>
+    item
+      ? { title: item.title, description: item.description, path: '/docs/' + item.slug }
+      : { title: 'Все инструкции', path: '/docs' }
+  )
+})
 useHead(() => ({
   script: [
     {
@@ -51,9 +59,16 @@ useSeoMeta({
             <h2 class="text-xl font-bold mb-2">{{ step.title }}</h2>
             <p>{{ step.text }}</p>
           </section>
-          <B24Link to="/docs">Все инструкции</B24Link></B24PageBody
-        >
+          <B24ContentSurround :surround="surround"
+        /></B24PageBody>
       </div>
+      <template #right
+        ><B24ContentToc
+          title="Содержание"
+          :links="
+            entry.steps.map((step, index) => ({ id: 'step-' + (index + 1), text: step.title, depth: 2 }))
+          "
+      /></template>
     </B24Page>
   </B24Container>
 </template>
