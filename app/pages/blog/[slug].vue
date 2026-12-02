@@ -1,63 +1,90 @@
 <script setup lang="ts">
-import { stories } from '../../utils/field-guides'
+import { withoutTrailingSlash } from 'ufo'
+
 const route = useRoute()
-const entry = computed(() => {
-  const item = stories.find((row) => row.slug === route.params.slug)
-  if (!item) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
-  return item
-})
-const surround = computed(() => {
-  const index = stories.indexOf(entry.value)
-  return [stories[index - 1], stories[index + 1]].map((item) =>
-    item
-      ? { title: item.title, description: item.description, path: '/blog/' + item.slug }
-      : { title: 'Все статьи', path: '/blog' }
-  )
-})
-useHead(() => ({
-  script: [
-    {
-      type: 'application/ld+json',
-      textContent: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: entry.value.title,
-        description: entry.value.description,
-        inLanguage: 'ru',
-        url: 'https://saas.templates.bx-shef.by' + route.path
-      })
-    }
-  ]
-}))
+const routePath = computed(() => withoutTrailingSlash(route.path))
+
+const { data: post } = await useAsyncData(routePath.value, () =>
+  queryCollection('posts').path(routePath.value).first(),
+)
+if (!post.value) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Post not found',
+    fatal: true,
+  })
+}
+
+const { data: surround } = await useAsyncData(
+  `${routePath.value}-surround`,
+  () => {
+    return queryCollectionItemSurroundings('posts', routePath.value, {
+      fields: ['description'],
+    })
+  },
+)
+
+const title = post.value.seo?.title || post.value.title
+const description = post.value.seo?.description || post.value.description
+
 useSeoMeta({
-  ogImageAlt: () => entry.value.title,
-  ogType: 'article',
-  title: () => entry.value.title + ' · Маршрут',
-  ogTitle: () => entry.value.title,
-  description: () => entry.value.description,
-  ogDescription: () => entry.value.description
+  title,
+  ogTitle: title,
+  description,
+  ogDescription: description,
 })
+
+if (post.value.image?.src) {
+  useSeoMeta({ ogImage: post.value.image.src })
+} else {
+  useSeoMeta({ ogImage: 'https://saas.templates.bx-shef.by/og.png' })
+}
 </script>
+
 <template>
-  <B24Container class="py-8">
-    <B24Page>
-      <div class="max-w-3xl mx-auto">
-        <B24PageHeader :title="entry.title" :description="entry.description" /><B24PageBody
-          as="article"
-          class="grid gap-6"
+  <B24Container v-if="post">
+    <B24PageHeader :title="post.title" :description="post.description">
+      <template #headline>
+        <B24Badge v-bind="post.badge" variant="outline" />
+        <span class="text-muted">&middot;</span>
+        <time class="text-muted">{{
+          new Date(post.date).toLocaleDateString('ru-RU', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          })
+        }}</time>
+      </template>
+
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <B24Button
+          v-for="(author, index) in post.authors"
+          :key="index"
+          :to="author.to"
+          color="air-tertiary-no-accent"
+          variant="outline"
+          target="_blank"
+          size="sm"
         >
-          <p>
-            {{ entry.author }} · <time :datetime="entry.date">{{ entry.date }}</time>
-          </p>
-          <p v-for="paragraph in entry.paragraphs" :key="paragraph">{{ paragraph }}</p>
-          <B24Button
-            class="justify-self-start"
-            label="Открыть регламент"
-            :to="'/docs/' + entry.guide"
-            color="air-primary" />
-          <B24ContentSurround :surround="surround"
-        /></B24PageBody>
+          <B24Avatar v-bind="author.avatar" alt="" size="2xs" />
+
+          {{ author.name }}
+        </B24Button>
       </div>
+    </B24PageHeader>
+
+    <B24Page>
+      <B24PageBody>
+        <ContentRenderer v-if="post" :value="post" />
+
+        <B24Separator v-if="surround?.length" />
+
+        <B24ContentSurround :surround="surround" />
+      </B24PageBody>
+
+      <template v-if="post?.body?.toc?.links?.length" #right>
+        <B24ContentToc :links="post.body.toc.links" />
+      </template>
     </B24Page>
   </B24Container>
 </template>

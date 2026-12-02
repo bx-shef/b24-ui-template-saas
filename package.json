@@ -14,10 +14,13 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@bitrix24/b24icons-vue": "2.0.8",
     "@bxshefby/b24ui-nuxt": "2.18.0",
+    "@nuxt/content": "3.17.0",
     "nuxt": "4.7.0",
     "tailwindcss": "4.3.5",
-    "vue": "3.5.46"
+    "vue": "3.5.46",
+    "zod": "4.3.6"
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",

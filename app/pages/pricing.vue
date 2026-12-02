@@ -1,88 +1,109 @@
 <script setup lang="ts">
-const cycle = ref('month')
-const cycles = [
-  { label: 'За месяц', value: 'month' },
-  { label: 'За год', value: 'year' }
-]
-const faq = [
-  {
-    label: 'Как выбрать вариант для одного участка?',
-    content:
-      'Для одного диспетчера и одной выездной команды подходит «Бригада». Когда диспетчеры передают заявки между участками, откройте вариант «Сеть участков».'
-  },
-  {
-    label: 'Что произойдёт после регистрации?',
-    content:
-      'Форма проверит введённые тестовые данные в браузере. Оплата и подключение к порталу для этого примера не нужны.'
-  }
-]
-const plans = [
-  {
-    title: 'Бригада',
-    month: 40,
-    year: 400,
-    description: 'Один диспетчер назначает выезды и принимает отчёты мастеров.'
-  },
-  {
-    title: 'Сеть участков',
-    month: 90,
-    year: 900,
-    description: 'Руководители участков распределяют заявки между несколькими бригадами.'
-  }
-]
+const { data: page } = await useAsyncData('pricing', () =>
+  queryCollection('pricing').first(),
+)
+
+const title = page.value?.seo?.title || page.value?.title
+const description = page.value?.seo?.description || page.value?.description
+
 useSeoMeta({
-  ogImageAlt: 'Тарифы для выездного сервиса',
-  title: 'Тарифы · Маршрут',
-  ogTitle: 'Тарифы · Маршрут',
-  description: 'Сравните варианты для одной бригады и сети сервисных участков.',
-  ogDescription: 'Сравните варианты для одной бригады и сети сервисных участков.'
+  title,
+  ogTitle: title,
+  description,
+  ogDescription: description,
 })
+
+const isYearly = ref('0')
+watch(isYearly, () => trackAction('pricing_cycle_change'))
+
+const items = ref([
+  {
+    label: 'Месяц',
+    value: '0',
+  },
+  {
+    label: 'Год',
+    value: '1',
+  },
+])
 </script>
 
 <template>
-  <main>
-    <B24PageHero
-      headline="Тарифы · Демо"
-      :b24ui="{ container: 'py-10 sm:py-14 lg:py-16', title: 'text-4xl sm:text-6xl' }"
-      title="Тарифы для выездного сервиса"
-      description="Демонстрационный расчёт в белорусских рублях для одной бригады и сети участков."
-    >
-      <template #links
-        ><B24Tabs
-          v-model="cycle"
-          :items="cycles"
-          :content="false"
-          size="sm"
-          @update:model-value="trackAction('pricing_cycle_change')"
-      /></template>
+  <div v-if="page">
+    <B24PageHero :title="page.title" :description="page.description">
+      <template #links>
+        <B24Tabs
+          v-model="isYearly"
+          :items="items"
+          color="air-primary"
+          size="xs"
+          class="w-48"
+          :b24ui="{
+            list: 'ring ring-accented rounded-full',
+            indicator: 'rounded-full',
+            trigger: 'w-1/2',
+          }"
+        />
+      </template>
     </B24PageHero>
+
     <B24Container>
-      <B24PageGrid
-        ><B24PageCard
-          v-for="plan in plans"
+      <div class="grid gap-5 md:grid-cols-3">
+        <B24PageCard
+          v-for="plan in page.plans"
           :key="plan.title"
           :title="plan.title"
           :description="plan.description"
+          :class="{ 'ring-2 ring-blue-500': plan.highlight }"
         >
-          <p class="text-3xl font-bold">
-            {{ cycle === 'year' ? plan.year : plan.month }} BYN
-            {{ cycle === 'year' ? 'за год' : 'за месяц' }}
+          <p class="text-3xl font-semibold">
+            {{ isYearly === '1' ? plan.price.year : plan.price.month }}
+            <small class="text-sm">{{
+              isYearly === '1' ? '/год' : '/мес'
+            }}</small>
           </p>
+          <ul class="space-y-2">
+            <li v-for="feature in plan.features" :key="feature">
+              ✓ {{ feature }}
+            </li>
+          </ul>
           <template #footer
             ><B24Button
+              :label="plan.button.label"
+              :to="{
+                path: '/signup',
+                query: {
+                  plan: plan.title,
+                  cycle: isYearly === '1' ? 'year' : 'month',
+                },
+              }"
               color="air-primary"
-              :to="{ path: '/signup', query: { plan: plan.title, cycle } }"
-              :label="'Выбрать тариф «' + plan.title + '»'"
               @click="trackAction('plan_select')"
-          /></template> </B24PageCard
-      ></B24PageGrid>
+          /></template>
+        </B24PageCard>
+      </div>
     </B24Container>
-    <B24PageSection title="Вопросы о выборе тарифа"
-      ><B24Accordion
-        :items="faq"
-        type="multiple"
+
+    <B24PageSection :title="page.logos.title">
+      <div class="flex flex-wrap justify-center gap-8 text-xl font-semibold">
+        <span v-for="service in page.logos.icons" :key="service">{{
+          service
+        }}</span>
+      </div>
+    </B24PageSection>
+
+    <B24PageSection :title="page.faq.title" :description="page.faq.description">
+      <B24Accordion
+        :items="page.faq.items"
+        :unmount-on-hide="false"
         :default-value="['0']"
-        class="max-w-3xl mx-auto w-full"
-    /></B24PageSection>
-  </main>
+        type="multiple"
+        class="max-w-3xl mx-auto"
+        :b24ui="{
+          trigger: 'text-base text-highlighted',
+          body: 'text-base text-muted',
+        }"
+      />
+    </B24PageSection>
+  </div>
 </template>

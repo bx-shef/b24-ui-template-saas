@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth' })
 const route = useRoute()
-const plan = computed(() => ['Бригада', 'Сеть участков'].find((item) => item === route.query.plan))
+const plan = computed(() => ['Мастер', 'Бригада', 'Сеть участков'].find((item) => item === route.query.plan))
 useSeoMeta({
   title: 'Регистрация · Маршрут',
   ogTitle: 'Регистрация в демо · Маршрут',
