@@ -1,4 +1,19 @@
-# Маршрут · SaaS на Битрикс24 UI
+# SaaS · Битрикс24 UI
+
+[![SaaS — готовый шаблон приложения](screenshots/readme-cover.webp)](https://saas.templates.bx-shef.by/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://saas.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-saas.git
+cd b24-ui-template-saas
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. 
 
 Русскоязычный порт SaaS из Nuxt UI. В примере сервисная компания выбирает тариф, открывает демосеанс и ведёт базу знаний для выездных мастеров. [Демо](https://saas.templates.bx-shef.by/) · [Upstream в закреплённой ревизии](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
 
