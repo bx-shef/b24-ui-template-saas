@@ -12,6 +12,9 @@ async function verify(browser, width, colorScheme) {
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
     async function visit(path) {
       const response = await page.goto(base + path)
       assert.equal(response.status(), 200, path)
@@ -41,6 +44,20 @@ async function verify(browser, width, colorScheme) {
     await page.waitForURL('**/blog/shift-handover')
     await visit('/changelog')
     assert.equal(await page.locator('article').count(), 10)
+    const missing = await page.goto(base + '/test-missing-page')
+    assert.equal(missing.status(), 404)
+    await page.getByRole('heading', { name: 'Страница не найдена' }).waitFor()
+    await page.waitForFunction(() => {
+      const app = document.querySelector('#__nuxt')?.__vue_app__
+      return app && !app.config.globalProperties.$nuxt?.isHydrating
+    })
+    await page.keyboard.press('Control+k')
+    const search = page.getByPlaceholder('Поиск по документации')
+    await search.fill('гарантии')
+    await page.getByRole('option').filter({ hasText: /гарантии/ }).first().waitFor()
+    await search.press('Escape')
+    await page.getByRole('button', { name: 'На главную', exact: true }).click()
+    await page.waitForURL(base + '/')
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
