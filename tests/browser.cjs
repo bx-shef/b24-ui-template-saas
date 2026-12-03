@@ -23,13 +23,17 @@ async function verify(browser, width, colorScheme) {
         return app && !app.config.globalProperties.$nuxt?.isHydrating
       })
     }
+    async function follow(path) {
+      await page.locator('a[href="' + path + '"]').filter({ visible: true }).last().click()
+      await page.waitForURL(base + path)
+    }
     await visit('/')
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
-    await visit('/pricing')
+    await follow('/pricing')
     const preview = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
     assert.equal(preview.origin, 'https://saas.templates.bx-shef.by')
     const png = await page.request.get(base + preview.pathname)
@@ -39,10 +43,11 @@ async function verify(browser, width, colorScheme) {
     assert.equal(bytes.readUInt32BE(20), 630)
     await page.getByRole('tab', { name: 'Год', exact: true }).click()
     assert.equal(await page.getByRole('tab', { name: 'Год', exact: true }).getAttribute('aria-selected'), 'true')
-    await visit('/blog')
+    await follow('/blog')
     await page.getByRole('link', { name: /Передача незакрытой заявки/ }).first().click()
     await page.waitForURL('**/blog/shift-handover')
-    await visit('/changelog')
+    await follow('/changelog')
+    await page.locator('article').nth(9).waitFor()
     assert.equal(await page.locator('article').count(), 10)
     const missingUrl = base + '/test-missing-page'
     const missingPage = await context.newPage()
