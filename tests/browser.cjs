@@ -44,20 +44,29 @@ async function verify(browser, width, colorScheme) {
     await page.waitForURL('**/blog/shift-handover')
     await visit('/changelog')
     assert.equal(await page.locator('article').count(), 10)
-    const missing = await page.goto(base + '/test-missing-page')
+    const missingUrl = base + '/test-missing-page'
+    const missingPage = await context.newPage()
+    missingPage.on('pageerror', error => errors.push(error.message))
+    missingPage.on('console', message => {
+      if (message.type() !== 'error') return
+      if (message.location().url === missingUrl && /Failed to load resource.*404/.test(message.text())) return
+      errors.push(message.text())
+    })
+    const missing = await missingPage.goto(missingUrl)
     assert.equal(missing.status(), 404)
-    await page.getByRole('heading', { name: 'Страница не найдена' }).waitFor()
-    await page.waitForFunction(() => {
+    await missingPage.getByRole('heading', { name: 'Страница не найдена' }).waitFor()
+    await missingPage.waitForFunction(() => {
       const app = document.querySelector('#__nuxt')?.__vue_app__
       return app && !app.config.globalProperties.$nuxt?.isHydrating
     })
-    await page.keyboard.press('Control+k')
-    const search = page.getByPlaceholder('Поиск по документации')
+    await missingPage.keyboard.press('Control+k')
+    const search = missingPage.getByPlaceholder('Поиск по документации')
     await search.fill('гарантии')
-    await page.getByRole('option').filter({ hasText: /гарантии/ }).first().waitFor()
+    await missingPage.getByRole('option').filter({ hasText: /гарантии/ }).first().waitFor()
     await search.press('Escape')
-    await page.getByRole('button', { name: 'На главную', exact: true }).click()
-    await page.waitForURL(base + '/')
+    await missingPage.getByRole('button', { name: 'На главную', exact: true }).click()
+    await missingPage.waitForURL(base + '/')
+    await missingPage.close()
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
