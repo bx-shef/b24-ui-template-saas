@@ -4,9 +4,9 @@ navigation: false
 hero:
   highlight: выездным сервисом
   links: &id001
-  - label: Начать работу
+  - label: Сравнить тарифы
     color: air-primary
-    to: /signup
+    to: /pricing
     size: xl
   - label: Код шаблона
     to: https://github.com/bx-shef/b24-ui-template-saas
