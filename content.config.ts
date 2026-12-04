@@ -1,4 +1,5 @@
-import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineCollection, defineContentConfig } from '@nuxt/content'
+import { z } from 'zod'
 
 const colorEnum = z.enum(['air-primary', 'air-secondary'])
 const sizeEnum = z.enum(['xs', 'sm', 'md', 'lg', 'xl'])

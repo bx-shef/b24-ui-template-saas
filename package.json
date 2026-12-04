@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@bitrix24/b24icons-vue": "2.0.8",
-    "@bxshefby/b24ui-nuxt": "2.19.0",
+    "@bxshefby/b24ui-nuxt": "2.20.0",
     "@nuxt/content": "3.17.0",
     "@nuxt/image": "2.2.1",
     "@takumi-rs/core": "2.22.1",
@@ -31,5 +31,19 @@
     "eslint": "10.15.0",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.11"
+  },
+  "overrides": {
+    "@nuxt/content@3.17.0": {
+      "zod": "$zod"
+    },
+    "engine.io-client@6": {
+      "ws": "8.23.1"
+    },
+    "@mapbox/node-pre-gyp@2": {
+      "tar": "8.1.0"
+    },
+    "readdir-glob@3": {
+      "minimatch": "11.0.10"
+    }
   }
 }

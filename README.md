@@ -41,6 +41,6 @@ node .output/server/index.mjs
 
 ## Устройство шаблона
 
-Маршруты, макеты, типы коллекций и структура маркетинговой страницы перенесены из upstream. Используются B24PageHero, B24PageSection, B24PageCard, B24PageCTA, B24AuthForm, B24ContentSearch и другие компоненты B24. Тарифы используют B24PricingPlans и B24PricingPlan, блог — B24BlogPosts и B24BlogPost, журнал обновлений — B24ChangelogVersions и B24ChangelogVersion. Дерево документации выводит B24ContentNavigation. Эти компоненты входят в Битрикс24 UI 2.19.0.
+Маршруты, макеты, типы коллекций и структура маркетинговой страницы перенесены из upstream. Используются B24PageHero, B24PageSection, B24PageCard, B24PageCTA, B24AuthForm, B24ContentSearch и другие компоненты B24. Тарифы используют B24PricingPlans и B24PricingPlan, блог — B24BlogPosts и B24BlogPost, журнал обновлений — B24ChangelogVersions и B24ChangelogVersion. Дерево документации выводит B24ContentNavigation. Эти компоненты входят в Битрикс24 UI 2.20.0.
 
 [Снимок мобильного экрана](screenshots/mobile.png) · [Шаблоны](https://b24-ui.bx-shef.by/templates/) · [Библиотека UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/)

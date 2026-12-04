@@ -12,6 +12,9 @@ async function verify(browser, width, colorScheme) {
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
     async function visit(path) {
       const response = await page.goto(base + path)
       assert.equal(response.status(), 200, path)
@@ -20,13 +23,17 @@ async function verify(browser, width, colorScheme) {
         return app && !app.config.globalProperties.$nuxt?.isHydrating
       })
     }
+    async function follow(path) {
+      await page.locator('a[href="' + path + '"]').filter({ visible: true }).last().click()
+      await page.waitForURL(base + path)
+    }
     await visit('/')
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
-    await visit('/pricing')
+    await follow('/pricing')
     const preview = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
     assert.equal(preview.origin, 'https://saas.templates.bx-shef.by')
     const png = await page.request.get(base + preview.pathname)
@@ -36,11 +43,49 @@ async function verify(browser, width, colorScheme) {
     assert.equal(bytes.readUInt32BE(20), 630)
     await page.getByRole('tab', { name: 'Год', exact: true }).click()
     assert.equal(await page.getByRole('tab', { name: 'Год', exact: true }).getAttribute('aria-selected'), 'true')
-    await visit('/blog')
+    await follow('/blog')
     await page.getByRole('link', { name: /Передача незакрытой заявки/ }).first().click()
     await page.waitForURL('**/blog/shift-handover')
-    await visit('/changelog')
+    await follow('/changelog')
+    await page.locator('article').nth(9).waitFor()
     assert.equal(await page.locator('article').count(), 10)
+    await follow('/signup')
+    await page.getByLabel('Имя в демо').fill('Тест формы')
+    await page.getByLabel('Email', { exact: true }).fill('demo@example.org')
+    await page.getByLabel('Демо-пароль', { exact: true }).fill('test-only-password')
+    await page.getByRole('button', { name: 'Проверить регистрацию' }).click()
+    await page.getByRole('status').filter({ hasText: 'Форма заполнена' }).waitFor()
+    await follow('/login')
+    await page.getByLabel('Email', { exact: true }).fill('demo@example.org')
+    await page.getByLabel('Демо-пароль', { exact: true }).fill('short')
+    await page.getByRole('button', { name: 'Проверить вход' }).click()
+    await page.getByText('Введите не менее 8 символов.').waitFor()
+    await page.getByLabel('Демо-пароль', { exact: true }).fill('test-only-password')
+    await page.getByRole('button', { name: 'Проверить вход' }).click()
+    await page.getByRole('status').filter({ hasText: 'Форма заполнена' }).waitFor()
+    const missingUrl = base + '/test-missing-page'
+    const missingPage = await context.newPage()
+    missingPage.on('pageerror', error => errors.push(error.message))
+    missingPage.on('console', message => {
+      if (message.type() !== 'error') return
+      if (message.location().url === missingUrl && /Failed to load resource.*404/.test(message.text())) return
+      errors.push(message.text())
+    })
+    const missing = await missingPage.goto(missingUrl)
+    assert.equal(missing.status(), 404)
+    await missingPage.getByRole('heading', { name: 'Страница не найдена' }).waitFor()
+    await missingPage.waitForFunction(() => {
+      const app = document.querySelector('#__nuxt')?.__vue_app__
+      return app && !app.config.globalProperties.$nuxt?.isHydrating
+    })
+    await missingPage.keyboard.press('Control+k')
+    const search = missingPage.getByPlaceholder('Поиск по документации')
+    await search.fill('гарантии')
+    await missingPage.getByRole('option').filter({ hasText: /гарантии/ }).first().waitFor()
+    await search.press('Escape')
+    await missingPage.getByRole('button', { name: 'На главную', exact: true }).click()
+    await missingPage.waitForURL(base + '/')
+    await missingPage.close()
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
