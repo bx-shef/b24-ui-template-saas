@@ -8,7 +8,7 @@ plans:
     month: 19 BYN
     year: 190 BYN
   button:
-    label: Выбрать тариф
+    label: Выбрать «Мастер»
     to: /signup
   features:
   - Профиль мастера
@@ -21,7 +21,7 @@ plans:
     month: 59 BYN
     year: 590 BYN
   button:
-    label: Выбрать тариф
+    label: Выбрать «Бригада»
     to: /signup
   features:
   - Всё из тарифа «Мастер»
@@ -35,7 +35,7 @@ plans:
     month: 149 BYN
     year: 1490 BYN
   button:
-    label: Выбрать тариф
+    label: Выбрать «Сеть участков»
     to: /signup
   features:
   - Всё из тарифа «Бригада»

@@ -28,7 +28,8 @@ useSeoMeta({
   ogDescription: description,
 })
 
-const isYearly = ref('0')
+const route = useRoute()
+const isYearly = ref(route.query.cycle === 'year' ? '1' : '0')
 watch(isYearly, () => trackAction('pricing_cycle_change'))
 
 const items = ref([
@@ -52,12 +53,12 @@ defineOgImage('Saas', { title, description, headline: 'Тарифы' })
           v-model="isYearly"
           :items="items"
           color="air-primary"
-          size="xs"
-          class="w-48"
+          size="md"
+          class="w-56"
           :b24ui="{
             list: 'ring ring-accented rounded-full',
             indicator: 'rounded-full',
-            trigger: 'w-1/2',
+            trigger: 'w-1/2 min-h-11',
           }"
         />
       </template>
