@@ -29,7 +29,7 @@ async function verify(browser, width, colorScheme) {
     }
     async function checkIcons(names) {
       for (const name of names) {
-        const icon = page.locator('[class*="' + (name.includes(':') ? name : 'bx24:' + name) + '"]').first()
+        const icon = page.locator('main').locator('[class*="' + (name.includes(':') ? name : 'bx24:' + name) + '"]').filter({ visible: true }).first()
         await icon.waitFor({ state: 'visible' })
         await page.waitForFunction(el => {
           const style = getComputedStyle(el)
