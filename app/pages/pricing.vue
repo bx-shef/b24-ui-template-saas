@@ -1,17 +1,10 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import CrmIcon from '@bitrix24/b24icons-vue/common-service/CrmIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/outline/TaskIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import DiskIcon from '@bitrix24/b24icons-vue/main/DiskIcon'
-
-const serviceIcons: Record<string, Component> = {
-  Битрикс24: Bitrix24Icon,
-  CRM: CrmIcon,
-  Задачи: TaskIcon,
-  Календарь: CalendarIcon,
-  Диск: DiskIcon,
+const serviceIcons: Record<string, string> = {
+  Битрикс24: 'i-bx24-common-service-bitrix24',
+  CRM: 'i-bx24-common-service-crm',
+  Задачи: 'i-bx24-outline-task',
+  Календарь: 'i-bx24-outline-calendar',
+  Диск: 'i-bx24-main-disk',
 }
 
 const { data: page } = await useAsyncData('pricing', () =>
@@ -77,7 +70,7 @@ v-for="plan in page.plans" :key="plan.title"
     <B24PageSection :title="page.logos.title">
       <B24PageLogos>
         <span v-for="service in page.logos.icons" :key="service" class="inline-flex items-center gap-2">
-          <component :is="serviceIcons[service]" v-if="serviceIcons[service]" aria-hidden="true" class="size-7" />
+          <B24Icon v-if="serviceIcons[service]" :name="serviceIcons[service]" aria-hidden="true" class="size-7" />
           {{ service }}
         </span>
       </B24PageLogos>

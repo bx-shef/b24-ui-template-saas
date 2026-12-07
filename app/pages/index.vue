@@ -1,17 +1,11 @@
 <script setup lang="ts">
-import TaskIcon from '@bitrix24/b24icons-vue/outline/TaskIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/outline/GroupIcon'
-import DocumentUpdateIcon from '@bitrix24/b24icons-vue/outline/DocumentUpdateIcon'
-import BoxIcon from '@bitrix24/b24icons-vue/outline/BoxIcon'
-import CheckListIcon from '@bitrix24/b24icons-vue/outline/CheckListIcon'
 const featureIcons = [
-  TaskIcon,
-  CalendarIcon,
-  GroupIcon,
-  DocumentUpdateIcon,
-  BoxIcon,
-  CheckListIcon,
+  'i-bx24-outline-task',
+  'i-bx24-outline-calendar',
+  'i-bx24-outline-group',
+  'i-bx24-outline-document-update',
+  'i-bx24-outline-box',
+  'i-bx24-outline-check-list',
 ]
 const { data: page } = await useAsyncData('index', () =>
   queryCollection('index').first(),

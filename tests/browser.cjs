@@ -27,7 +27,19 @@ async function verify(browser, width, colorScheme) {
       await page.locator('a[href="' + path + '"]').filter({ visible: true }).last().click()
       await page.waitForURL(base + path)
     }
+    async function checkIcons(names) {
+      for (const name of names) {
+        const icon = page.locator('[class*="bx24:' + name + '"]').first()
+        await icon.waitFor({ state: 'visible' })
+        await page.waitForFunction(el => {
+          const style = getComputedStyle(el)
+          return style.maskImage !== 'none' || style.backgroundImage !== 'none'
+        }, await icon.elementHandle())
+      }
+    }
     await visit('/')
+    await checkIcons(['outline-task', 'outline-calendar', 'outline-group', 'outline-document-update', 'outline-box', 'outline-check-list'])
+
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
@@ -35,6 +47,7 @@ async function verify(browser, width, colorScheme) {
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
     await page.getByRole('link', { name: 'Сравнить тарифы', exact: true }).first().click()
     await page.waitForURL(base + '/pricing')
+    await checkIcons(['common-service-bitrix24', 'common-service-crm', 'outline-task', 'outline-calendar', 'main-disk'])
     const preview = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
     assert.equal(preview.origin, 'https://saas.templates.bx-shef.by')
     const png = await page.request.get(base + preview.pathname)
