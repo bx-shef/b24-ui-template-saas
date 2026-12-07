@@ -26,6 +26,7 @@ function complete() {
 }
 const providers = ['Google', 'GitHub'].map((provider) => ({
   label: provider,
+  icon: provider === 'Google' ? 'i-bx24-common-service-google' : 'i-bx24-social-github',
   onClick: () => toast.add({ title: provider, description: 'Пример входа через ' + provider })
 }))
 function validate(values: Record<string, unknown>) {
@@ -46,6 +47,7 @@ function validate(values: Record<string, unknown>) {
   <B24AuthForm
     class="max-w-md"
     :fields="fields"
+    :icon="signup ? undefined : 'i-bx24-outline-lock-l'"
     :providers="providers"
     :validate="validate"
     :validate-on="[]"

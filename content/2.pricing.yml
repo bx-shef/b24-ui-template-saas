@@ -1,4 +1,6 @@
 title: Тариф для вашей команды
+navigation:
+  icon: i-bx24-main-credit-debit-card
 description: Сравните варианты учёта работ. Цены демонстрационные, оплата не проводится.
 plans:
 - title: Мастер

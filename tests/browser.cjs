@@ -29,7 +29,7 @@ async function verify(browser, width, colorScheme) {
     }
     async function checkIcons(names) {
       for (const name of names) {
-        const icon = page.locator('[class*="bx24:' + name + '"]').first()
+        const icon = page.locator('[class*="' + (name.includes(':') ? name : 'bx24:' + name) + '"]').first()
         await icon.waitFor({ state: 'visible' })
         await page.waitForFunction(el => {
           const style = getComputedStyle(el)
@@ -38,7 +38,7 @@ async function verify(browser, width, colorScheme) {
       }
     }
     await visit('/')
-    await checkIcons(['outline-task', 'outline-calendar', 'outline-group', 'outline-document-update', 'outline-box', 'outline-check-list'])
+    await checkIcons(['outline-product', 'outline-shield', 'outline-developer-resources', 'outline-stress', 'outline-moon', 'outline-earth', 'outline-palette', 'lucide:accessibility', 'outline-search', 'outline-circle-check', 'outline-settings'])
 
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())

@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  icon: { serverBundle: { collections: ['lucide'] } },
   modules: ['@nuxt/image', 'nuxt-og-image', '@vueuse/nuxt', '@nuxt/content', '@bxshefby/b24ui-nuxt'],
   content: {
     database: { type: 'sqlite', filename: '/tmp/b24-saas-content.sqlite' },

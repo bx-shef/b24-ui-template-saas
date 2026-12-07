@@ -1,12 +1,4 @@
 <script setup lang="ts">
-const featureIcons = [
-  'i-bx24-outline-task',
-  'i-bx24-outline-calendar',
-  'i-bx24-outline-group',
-  'i-bx24-outline-document-update',
-  'i-bx24-outline-box',
-  'i-bx24-outline-check-list',
-]
 const { data: page } = await useAsyncData('index', () =>
   queryCollection('index').first(),
 )
@@ -69,12 +61,7 @@ useSeoMeta({
       :description="section.description"
       :orientation="section.orientation"
       :reverse="section.reverse"
-      :features="
-        section.features.map((feature, i) => ({
-          ...feature,
-          icon: featureIcons[i + index * 3],
-        }))
-      "
+      :features="section.features"
     >
       <B24PageCard
         ><img
@@ -98,7 +85,6 @@ useSeoMeta({
           v-for="(item, index) in page.features.items"
           :key="index"
           v-bind="item"
-          :icon="featureIcons[index]"
           spotlight
         />
       </B24PageGrid>

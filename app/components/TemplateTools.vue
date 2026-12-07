@@ -35,6 +35,6 @@ const items = computed(() => [
 </script>
 <template>
   <B24DropdownMenu :items="items">
-    <B24Button label="О шаблоне" size="sm" color="air-tertiary-no-accent" use-dropdown />
+    <B24Button label="О шаблоне" size="sm" color="air-tertiary-no-accent" trailing-icon="i-bx24-outline-chevron-down-l" />
   </B24DropdownMenu>
 </template>
