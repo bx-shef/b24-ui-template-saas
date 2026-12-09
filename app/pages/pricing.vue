@@ -22,8 +22,14 @@ useSeoMeta({
 })
 
 const route = useRoute()
-const isYearly = ref(route.query.cycle === 'year' ? '1' : '0')
-watch(isYearly, () => trackAction('pricing_cycle_change'))
+// Страница собрана заранее без параметров адреса: при прямой загрузке период из ссылки
+// выставляется после гидратации, иначе разметка «Месяц» остаётся на экране.
+const fromLink = () => (route.query.cycle === 'year' ? '1' : '0')
+const isYearly = ref(import.meta.client && !useNuxtApp().isHydrating ? fromLink() : '0')
+onMounted(() => {
+  isYearly.value = fromLink()
+  watch(isYearly, () => trackAction('pricing_cycle_change'))
+})
 
 const items = ref([
   {
