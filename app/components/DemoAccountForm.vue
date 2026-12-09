@@ -27,6 +27,8 @@ function complete() {
 const providers = ['Google', 'GitHub'].map((provider) => ({
   label: provider,
   icon: provider === 'Google' ? 'i-bx24-common-service-google' : 'i-bx24-social-github',
+  // Знак «G» занимает малую часть поля 42×42 (nuxt-ui-map), поэтому у Google значок на шаг крупнее
+  b24ui: provider === 'Google' ? { leadingIcon: 'size-7' } : undefined,
   onClick: () => toast.add({ title: provider, description: 'Пример входа через ' + provider })
 }))
 function validate(values: Record<string, unknown>) {
