@@ -1,18 +1,4 @@
 <script setup lang="ts">
-import TaskIcon from '@bitrix24/b24icons-vue/outline/TaskIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import GroupIcon from '@bitrix24/b24icons-vue/outline/GroupIcon'
-import DocumentUpdateIcon from '@bitrix24/b24icons-vue/outline/DocumentUpdateIcon'
-import BoxIcon from '@bitrix24/b24icons-vue/outline/BoxIcon'
-import CheckListIcon from '@bitrix24/b24icons-vue/outline/CheckListIcon'
-const featureIcons = [
-  TaskIcon,
-  CalendarIcon,
-  GroupIcon,
-  DocumentUpdateIcon,
-  BoxIcon,
-  CheckListIcon,
-]
 const { data: page } = await useAsyncData('index', () =>
   queryCollection('index').first(),
 )
@@ -75,12 +61,7 @@ useSeoMeta({
       :description="section.description"
       :orientation="section.orientation"
       :reverse="section.reverse"
-      :features="
-        section.features.map((feature, i) => ({
-          ...feature,
-          icon: featureIcons[i + index * 3],
-        }))
-      "
+      :features="section.features"
     >
       <B24PageCard
         ><img
@@ -104,7 +85,6 @@ useSeoMeta({
           v-for="(item, index) in page.features.items"
           :key="index"
           v-bind="item"
-          :icon="featureIcons[index]"
           spotlight
         />
       </B24PageGrid>

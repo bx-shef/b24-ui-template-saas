@@ -27,13 +27,27 @@ async function verify(browser, width, colorScheme) {
       await page.locator('a[href="' + path + '"]').filter({ visible: true }).last().click()
       await page.waitForURL(base + path)
     }
+    async function checkIcons(names) {
+      for (const name of names) {
+        const icon = page.locator('main').locator('[class*="' + (name.includes(':') ? name : 'bx24:' + name) + '"]').filter({ visible: true }).first()
+        await icon.waitFor({ state: 'visible' })
+        await page.waitForFunction(el => {
+          const style = getComputedStyle(el)
+          return style.maskImage !== 'none' || style.backgroundImage !== 'none'
+        }, await icon.elementHandle())
+      }
+    }
     await visit('/')
+    await checkIcons(['outline-product', 'outline-shield', 'outline-developer-resources', 'outline-stress', 'outline-moon', 'outline-earth', 'outline-palette', 'lucide:accessibility', 'outline-search', 'outline-circle-check', 'outline-settings'])
+
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
-    await follow('/pricing')
+    await page.getByRole('link', { name: 'Сравнить тарифы', exact: true }).first().click()
+    await page.waitForURL(base + '/pricing')
+    await checkIcons(['common-service-bitrix24', 'common-service-crm', 'outline-task', 'outline-calendar', 'main-disk'])
     const preview = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
     assert.equal(preview.origin, 'https://saas.templates.bx-shef.by')
     const png = await page.request.get(base + preview.pathname)
@@ -43,6 +57,32 @@ async function verify(browser, width, colorScheme) {
     assert.equal(bytes.readUInt32BE(20), 630)
     await page.getByRole('tab', { name: 'Год', exact: true }).click()
     assert.equal(await page.getByRole('tab', { name: 'Год', exact: true }).getAttribute('aria-selected'), 'true')
+    const year = page.getByRole('tab', { name: 'Год', exact: true })
+    assert.ok((await year.boundingBox()).height >= 44)
+    await page.getByRole('link', { name: 'Выбрать «Бригада»' }).click()
+    await page.getByText('Тариф «Бригада» · 590 BYN за год').waitFor()
+    await page.getByRole('link', { name: 'Изменить тариф' }).click()
+    await page.waitForURL('**/pricing?cycle=year')
+    assert.equal(await year.getAttribute('aria-selected'), 'true')
+    await page.goto(base + '/pricing?cycle=year', { waitUntil: 'networkidle' })
+    await page.getByRole('link', { name: 'Выбрать «Бригада»' }).waitFor()
+    assert.equal(await year.getAttribute('aria-selected'), 'true', 'Период из ссылки должен сохраняться при прямой загрузке')
+    assert.match(await page.getByRole('link', { name: 'Выбрать «Бригада»' }).getAttribute('href'), /cycle=year/)
+    await page.getByRole('tab', { name: 'Месяц', exact: true }).click()
+    await page.getByRole('link', { name: 'Выбрать «Мастер»' }).click()
+    await page.getByText('Тариф «Мастер» · 19 BYN за месяц').waitFor()
+    if (width === 390) {
+      for (const viewport of [{ width: 360, height: 640 }, { width: 844, height: 390 }]) {
+        await page.setViewportSize(viewport)
+        const back = await page.getByRole('link', { name: /На главную/ }).boundingBox()
+        const heading = await page.getByRole('heading', { name: 'Регистрация в демо' }).boundingBox()
+        assert.ok(back.y >= 0 && back.y + back.height <= heading.y, 'Заголовок и возврат должны быть доступны без перекрытия')
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+      }
+      await page.setViewportSize({ width, height: 844 })
+    }
+    await page.getByRole('link', { name: /На главную/ }).click()
+    await page.waitForURL(base + '/')
     await follow('/blog')
     await page.getByRole('link', { name: /Передача незакрытой заявки/ }).first().click()
     await page.waitForURL('**/blog/shift-handover')

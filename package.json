@@ -14,8 +14,9 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@bitrix24/b24icons-vue": "2.0.8",
     "@bxshefby/b24ui-nuxt": "2.20.0",
+    "@bxshefby/icons-json": "0.7.0",
+    "@iconify-json/lucide": "1.2.164",
     "@nuxt/content": "3.17.0",
     "@nuxt/image": "2.2.1",
     "@takumi-rs/core": "2.22.1",
@@ -44,6 +45,7 @@
     },
     "readdir-glob@3": {
       "minimatch": "11.0.10"
-    }
+    },
+    "@bxshefby/icons-json": "$@bxshefby/icons-json"
   }
 }

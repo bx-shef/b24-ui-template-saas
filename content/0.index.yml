@@ -4,11 +4,14 @@ navigation: false
 hero:
   highlight: выездным сервисом
   links: &id001
-  - label: Начать работу
+  - label: Сравнить тарифы
+    icon: i-bx24-outline-arrow-right-l
+    trailing: true
     color: air-primary
-    to: /signup
+    to: /pricing
     size: xl
   - label: Код шаблона
+    icon: i-bx24-social-github
     to: https://github.com/bx-shef/b24-ui-template-saas
     target: _blank
     size: xl
@@ -19,10 +22,13 @@ sections:
   orientation: horizontal
   features:
   - title: Карточка заказа
+    icon: i-bx24-outline-product
     description: Сохраните адрес объекта и признаки неисправности.
   - title: Назначение бригады
+    icon: i-bx24-outline-shield
     description: Подберите мастера с нужной специализацией.
   - title: Подтверждение окна
+    icon: i-bx24-outline-developer-resources
     description: Зафиксируйте договорённость о времени визита.
 - title: Доведите выезд до подписания акта
   description: Передайте бригаде перечень работ и соберите результат для клиента.
@@ -31,26 +37,35 @@ sections:
   reverse: true
   features:
   - title: Изменения на объекте
+    icon: i-bx24-outline-stress
     description: Отмечайте согласованные работы по ходу визита.
   - title: Материалы
+    icon: i-bx24-outline-moon
     description: Сверьте артикулы и количество запчастей.
   - title: Закрытие
+    icon: i-bx24-outline-earth
     description: Передайте документы диспетчеру и укажите гарантию.
 features:
   title: Рабочее место сервисной команды
   description: Шесть задач, которые связывают диспетчера, склад и выездного мастера.
   items:
   - title: Заявки из CRM
+    icon: i-bx24-outline-palette
     description: Создавайте выезд из обращения клиента.
   - title: Планирование
+    icon: i-lucide-accessibility
     description: Распределяйте визиты по участкам.
   - title: Передача смены
+    icon: i-bx24-outline-developer-resources
     description: Оставляйте следующей смене дату и действие.
   - title: История оборудования
+    icon: i-bx24-outline-search
     description: Найдите прошлые работы перед диагностикой.
   - title: Склад
+    icon: i-bx24-outline-circle-check
     description: Запишите материал, который нужно взять на выезд.
   - title: Акты
+    icon: i-bx24-outline-settings
     description: Проверьте результат и подпись заказчика.
 testimonials:
   headline: Сценарии использования

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ label: string; plan?: string; signup?: boolean }>()
+const props = defineProps<{ label: string; signup?: boolean }>()
 const emit = defineEmits<{ complete: [] }>()
 const toast = useToast()
 const fields = computed(() => [
@@ -21,11 +21,12 @@ const fields = computed(() => [
 ])
 const result = ref('')
 function complete() {
-  result.value = 'Форма заполнена. Для создания учётной записи подключите сервис авторизации.'
+  result.value = 'Форма заполнена. Проверка завершена. Демо не создаёт учётную запись и не отправляет письмо.'
   emit('complete')
 }
 const providers = ['Google', 'GitHub'].map((provider) => ({
   label: provider,
+  icon: provider === 'Google' ? 'i-bx24-common-service-google' : 'i-bx24-social-github',
   onClick: () => toast.add({ title: provider, description: 'Пример входа через ' + provider })
 }))
 function validate(values: Record<string, unknown>) {
@@ -42,21 +43,17 @@ function validate(values: Record<string, unknown>) {
 }
 </script>
 <template>
-  <p v-if="plan">Тариф «{{ plan }}»</p>
+  <p>Для проверки формы введите вымышленные данные. Оплата и создание учётной записи отключены.</p>
   <B24AuthForm
     class="max-w-md"
     :fields="fields"
+    :icon="signup ? undefined : 'i-bx24-outline-lock-l'"
     :providers="providers"
     :validate="validate"
     :validate-on="[]"
     :submit="{ label, color: 'air-primary' }"
     @input="result = ''"
     @submit="complete"
-  >
-    <template v-if="!signup" #password-hint><B24Link to="/">Забыли пароль?</B24Link></template>
-    <template #footer
-      ><p>Продолжая, вы принимаете <B24Link to="/">условия использования</B24Link>.</p></template
-    >
-  </B24AuthForm>
+  />
   <p v-if="result" role="status">{{ result }}</p>
 </template>

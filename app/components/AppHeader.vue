@@ -25,19 +25,23 @@ watch(searchOpen, (value) => {
 const items = computed(() => [
   {
     label: 'Документация',
+    icon: 'i-bx24-outline-knowledge-base',
     to: '/docs',
     active: isDocs.value,
   },
   {
     label: 'Тарифы',
+    icon: 'i-bx24-main-credit-debit-card',
     to: '/pricing',
   },
   {
     label: 'Блог',
+    icon: 'i-bx24-outline-edit-l',
     to: '/blog',
   },
   {
     label: 'Обновления',
+    icon: 'i-bx24-outline-clock-back',
     to: '/changelog',
   },
 ])
@@ -68,6 +72,7 @@ const items = computed(() => [
         color="air-tertiary-no-accent"
         to="/login"
         label="Вход"
+        icon="i-bx24-outline-log-in"
         class="lg:hidden"
       />
 
@@ -80,6 +85,7 @@ const items = computed(() => [
 
       <B24Button
         label="Регистрация"
+        trailing-icon="i-bx24-outline-arrow-right-l"
         color="air-primary"
         class="hidden lg:inline-flex"
         to="/signup"
@@ -111,6 +117,7 @@ const items = computed(() => [
       />
       <B24Button
         label="Регистрация"
+        trailing-icon="i-bx24-outline-arrow-right-l"
         color="air-primary"
         to="/signup"
         block

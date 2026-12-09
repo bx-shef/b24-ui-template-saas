@@ -1,17 +1,10 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
-import Bitrix24Icon from '@bitrix24/b24icons-vue/common-service/Bitrix24Icon'
-import CrmIcon from '@bitrix24/b24icons-vue/common-service/CrmIcon'
-import TaskIcon from '@bitrix24/b24icons-vue/outline/TaskIcon'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import DiskIcon from '@bitrix24/b24icons-vue/main/DiskIcon'
-
-const serviceIcons: Record<string, Component> = {
-  Битрикс24: Bitrix24Icon,
-  CRM: CrmIcon,
-  Задачи: TaskIcon,
-  Календарь: CalendarIcon,
-  Диск: DiskIcon,
+const serviceIcons: Record<string, string> = {
+  Битрикс24: 'i-bx24-common-service-bitrix24',
+  CRM: 'i-bx24-common-service-crm',
+  Задачи: 'i-bx24-outline-task',
+  Календарь: 'i-bx24-outline-calendar',
+  Диск: 'i-bx24-main-disk',
 }
 
 const { data: page } = await useAsyncData('pricing', () =>
@@ -28,8 +21,15 @@ useSeoMeta({
   ogDescription: description,
 })
 
-const isYearly = ref('0')
-watch(isYearly, () => trackAction('pricing_cycle_change'))
+const route = useRoute()
+// Страница собрана заранее без параметров адреса: при прямой загрузке период из ссылки
+// выставляется после гидратации, иначе разметка «Месяц» остаётся на экране.
+const fromLink = () => (route.query.cycle === 'year' ? '1' : '0')
+const isYearly = ref(import.meta.client && !useNuxtApp().isHydrating ? fromLink() : '0')
+onMounted(() => {
+  isYearly.value = fromLink()
+  watch(isYearly, () => trackAction('pricing_cycle_change'))
+})
 
 const items = ref([
   {
@@ -52,12 +52,12 @@ defineOgImage('Saas', { title, description, headline: 'Тарифы' })
           v-model="isYearly"
           :items="items"
           color="air-primary"
-          size="xs"
-          class="w-48"
+          size="md"
+          class="w-56"
           :b24ui="{
             list: 'ring ring-accented rounded-full',
             indicator: 'rounded-full',
-            trigger: 'w-1/2',
+            trigger: 'w-1/2 min-h-11',
           }"
         />
       </template>
@@ -76,7 +76,7 @@ v-for="plan in page.plans" :key="plan.title"
     <B24PageSection :title="page.logos.title">
       <B24PageLogos>
         <span v-for="service in page.logos.icons" :key="service" class="inline-flex items-center gap-2">
-          <component :is="serviceIcons[service]" v-if="serviceIcons[service]" aria-hidden="true" class="size-7" />
+          <B24Icon v-if="serviceIcons[service]" :name="serviceIcons[service]" aria-hidden="true" class="size-7" />
           {{ service }}
         </span>
       </B24PageLogos>
