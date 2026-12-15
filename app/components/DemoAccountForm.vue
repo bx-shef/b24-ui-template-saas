@@ -4,7 +4,7 @@ const emit = defineEmits<{ complete: [] }>()
 const toast = useToast()
 const fields = computed(() => [
   ...(props.signup
-    ? [{ name: 'name', type: 'text' as const, label: 'Имя в демо', autocomplete: 'off' }]
+    ? [{ name: 'name', type: 'text' as const, label: 'Имя в демо', autocomplete: 'off', eagerValidation: true }]
     : []),
   { name: 'email', type: 'email' as const, label: 'Email', autocomplete: 'off' },
   { name: 'password', type: 'password' as const, label: 'Демо-пароль', autocomplete: 'off' },
@@ -52,7 +52,8 @@ function validate(values: Record<string, unknown>) {
     :icon="signup ? undefined : 'i-bx24-outline-lock-l'"
     :providers="providers"
     :validate="validate"
-    :validate-on="[]"
+    :validate-on="['input']"
+    novalidate
     :submit="{ label, color: 'air-primary' }"
     @input="result = ''"
     @submit="complete"
