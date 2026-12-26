@@ -7,7 +7,7 @@
 [Открыть демо](https://saas.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1)
 
 ```sh
-git clone https://github.com/bx-shef/b24-ui-template-saas.git
+git clone --branch main https://github.com/bx-shef/b24-ui-template-saas.git
 cd b24-ui-template-saas
 npm ci
 npm run dev
