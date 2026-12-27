@@ -75,10 +75,18 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('link', { name: 'Изменить тариф' }).click()
     await page.waitForURL('**/pricing?cycle=year')
     assert.equal(await year.getAttribute('aria-selected'), 'true')
-    await page.goto(base + '/pricing?cycle=year', { waitUntil: 'networkidle' })
-    await page.getByRole('link', { name: 'Выбрать «Бригада»' }).waitFor()
-    assert.equal(await year.getAttribute('aria-selected'), 'true', 'Период из ссылки должен сохраняться при прямой загрузке')
-    assert.match(await page.getByRole('link', { name: 'Выбрать «Бригада»' }).getAttribute('href'), /cycle=year/)
+    // Open a direct link independently so it cannot cancel Nuxt prefetches
+    // still running in the tab that just returned from signup.
+    const direct = await context.newPage()
+    direct.on('pageerror', error => errors.push(error.message))
+    direct.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
+    const response = await direct.goto(base + '/pricing?cycle=year')
+    assert.equal(response.status(), 200)
+    await direct.locator('[role="tab"][aria-selected="true"]').filter({ hasText: 'Год' }).waitFor()
+    assert.match(await direct.getByRole('link', { name: 'Выбрать «Бригада»' }).getAttribute('href'), /cycle=year/)
+    await page.bringToFront()
     await page.getByRole('tab', { name: 'Месяц', exact: true }).click()
     await page.getByRole('link', { name: 'Выбрать «Мастер»' }).click()
     await page.getByText('Тариф «Мастер» · 19 BYN за месяц').waitFor()
