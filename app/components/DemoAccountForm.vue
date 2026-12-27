@@ -26,6 +26,9 @@ function complete() {
 }
 const providers = ['Google', 'GitHub'].map((provider) => ({
   label: provider,
+  color: 'air-secondary' as const,
+  size: 'lg' as const,
+  class: 'demo-provider',
   icon: provider === 'Google' ? 'i-bx24-common-service-google' : 'i-bx24-social-github',
   // Знак «G» занимает малую часть поля 42×42 (nuxt-ui-map), поэтому у Google значок на шаг крупнее
   b24ui: provider === 'Google' ? { leadingIcon: 'size-7' } : undefined,
@@ -49,12 +52,12 @@ function validate(values: Record<string, unknown>) {
   <B24AuthForm
     class="max-w-md"
     :fields="fields"
-    :icon="signup ? undefined : 'i-bx24-outline-lock-l'"
+    :b24ui="{ providers: 'grid grid-cols-2 gap-2' }"
     :providers="providers"
     :validate="validate"
     :validate-on="['input']"
     novalidate
-    :submit="{ label, color: 'air-primary' }"
+    :submit="{ label, color: 'air-primary', size: 'lg' }"
     @input="result = ''"
     @submit="complete"
   />

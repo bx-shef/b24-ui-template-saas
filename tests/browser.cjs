@@ -55,7 +55,18 @@ async function verify(browser, width, colorScheme) {
     const bytes = await png.body()
     assert.equal(bytes.readUInt32BE(16), 1200)
     assert.equal(bytes.readUInt32BE(20), 630)
+    async function checkPlans(cycle) {
+      const links = page.locator('a[href*="/signup?plan="]')
+      assert.equal(await links.count(), 3)
+      for (const [index, name] of ['Мастер', 'Бригада', 'Сеть участков'].entries()) {
+        const url = new URL(await links.nth(index).getAttribute('href'), base)
+        assert.equal(url.searchParams.get('plan'), name)
+        assert.equal(url.searchParams.get('cycle'), cycle)
+      }
+    }
+    await checkPlans('month')
     await page.getByRole('tab', { name: 'Год', exact: true }).click()
+    await checkPlans('year')
     assert.equal(await page.getByRole('tab', { name: 'Год', exact: true }).getAttribute('aria-selected'), 'true')
     const year = page.getByRole('tab', { name: 'Год', exact: true })
     assert.ok((await year.boundingBox()).height >= 44)
@@ -86,10 +97,23 @@ async function verify(browser, width, colorScheme) {
     await follow('/blog')
     await page.getByRole('link', { name: /Передача незакрытой заявки/ }).first().click()
     await page.waitForURL('**/blog/shift-handover')
+    await page.locator('.reading h2').first().waitFor()
+    const sizes = await page.evaluate(() => ['h1', '.reading h2'].map(selector => parseFloat(getComputedStyle(document.querySelector(selector)).fontSize)))
+    assert.ok(sizes[0] > sizes[1])
+    const card = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
+    const image = await page.request.get(base + card.pathname)
+    assert.equal(image.status(), 200)
+    const body = await image.body()
+    assert.deepEqual([body.readUInt32BE(16), body.readUInt32BE(20)], [1200, 630])
     await follow('/changelog')
     await page.locator('article').nth(9).waitFor()
     assert.equal(await page.locator('article').count(), 10)
     await follow('/signup')
+    assert.doesNotMatch(await page.title(), /Маршрут · Маршрут/)
+    for (const name of ['Google', 'GitHub']) {
+      await page.getByRole('button', { name, exact: true }).click()
+      await page.getByText('Пример входа через ' + name, { exact: true }).first().waitFor()
+    }
     await page.getByLabel('Email', { exact: true }).fill('не email')
     await page.getByRole('button', { name: 'Проверить регистрацию' }).click()
     const nameError = page.getByText('Укажите имя для демонстрации.')

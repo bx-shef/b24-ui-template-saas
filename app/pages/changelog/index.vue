@@ -28,11 +28,18 @@ defineOgImage('Saas', { title, description, headline: 'Обновления' })
     />
 
     <B24PageBody>
-      <B24ChangelogVersions><B24ChangelogVersion
-v-for="version in versions" :key="version.path"
-      :title="version.title" :description="version.description" :date="version.date">
-      <template #body><ContentRenderer :value="version" /></template>
-    </B24ChangelogVersion></B24ChangelogVersions>
+      <B24ChangelogVersions :indicator="false">
+        <B24ChangelogVersion
+          v-for="version in versions"
+          :key="version.path"
+          :indicator="false"
+          :title="version.title"
+          :description="version.description"
+          :date="version.date"
+        >
+          <template #body><ContentRenderer :value="version" /></template>
+        </B24ChangelogVersion>
+      </B24ChangelogVersions>
     </B24PageBody>
   </B24Container>
 </template>

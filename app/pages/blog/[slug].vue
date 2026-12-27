@@ -34,16 +34,12 @@ useSeoMeta({
   ogDescription: description,
 })
 
-if (post.value.image?.src) {
-  useSeoMeta({ ogImage: new URL(post.value.image.src, 'https://saas.templates.bx-shef.by').href })
-} else {
-  defineOgImage('Saas', { title, description, headline: 'Блог' })
-}
+defineOgImage('Saas', { title, description, headline: 'Маршрут · Блог' })
 </script>
 
 <template>
   <B24Container v-if="post">
-    <B24PageHeader :title="post.title" :description="post.description">
+    <B24PageHeader :b24ui="{ title: 'text-[28px] sm:text-[36px] leading-tight' }" :title="post.title" :description="post.description">
       <template #headline>
         <B24Badge v-bind="post.badge" variant="outline" />
         <span class="text-muted">&middot;</span>
@@ -75,7 +71,7 @@ if (post.value.image?.src) {
 
     <B24Page>
       <B24PageBody>
-        <ContentRenderer v-if="post" :value="post" />
+        <ContentRenderer v-if="post" class="reading" :value="post" />
 
         <B24Separator v-if="surround?.length" />
 
