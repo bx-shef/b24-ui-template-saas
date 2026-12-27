@@ -35,6 +35,7 @@ defineOgImage('Saas', { title, description, headline: 'Документация'
 <template>
   <B24Page v-if="page">
     <B24PageHeader
+      :b24ui="{ title: 'text-[28px] sm:text-[36px] leading-tight' }"
       :title="page.title"
       :description="page.description"
     />
@@ -42,6 +43,7 @@ defineOgImage('Saas', { title, description, headline: 'Документация'
     <B24PageBody>
       <ContentRenderer
         v-if="page.body"
+        class="reading"
         :value="page"
       />
 

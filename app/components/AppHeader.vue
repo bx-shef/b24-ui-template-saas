@@ -87,6 +87,7 @@ const items = computed(() => [
         label="Регистрация"
         trailing-icon="i-bx24-outline-arrow-right-l"
         color="air-primary"
+        size="lg"
         class="hidden lg:inline-flex"
         to="/signup"
       />
@@ -119,6 +120,7 @@ const items = computed(() => [
         label="Регистрация"
         trailing-icon="i-bx24-outline-arrow-right-l"
         color="air-primary"
+        size="lg"
         to="/signup"
         block
       />

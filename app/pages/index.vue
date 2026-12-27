@@ -35,6 +35,7 @@ useSeoMeta({
 <template>
   <div v-if="page">
     <B24PageHero
+      :b24ui="{ container: 'py-10 sm:py-14 lg:py-16', title: 'text-[36px] sm:text-[48px] lg:text-[56px] leading-tight' }"
       :title="page.title"
       :description="page.description"
       :links="page.hero.links"
@@ -57,6 +58,7 @@ useSeoMeta({
     <B24PageSection
       v-for="(section, index) in page.sections"
       :key="index"
+      :b24ui="{ container: 'py-10 sm:py-12 lg:py-16' }"
       :title="section.title"
       :description="section.description"
       :orientation="section.orientation"
@@ -71,12 +73,13 @@ useSeoMeta({
               : '/media/signed-work-order.jpg'
           "
           :alt="section.title"
-          class="w-full rounded-lg"
+          class="w-full rounded-lg dark:brightness-80"
           loading="lazy"
       ></B24PageCard>
     </B24PageSection>
 
     <B24PageSection
+      :b24ui="{ container: 'py-10 sm:py-12 lg:py-16' }"
       :title="page.features.title"
       :description="page.features.description"
     >
@@ -92,6 +95,7 @@ useSeoMeta({
 
     <B24PageSection
       id="testimonials"
+      :b24ui="{ container: 'py-10 sm:py-12 lg:py-16' }"
       :headline="page.testimonials.headline"
       :title="page.testimonials.title"
       :description="page.testimonials.description"

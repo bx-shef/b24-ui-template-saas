@@ -28,7 +28,7 @@ defineOgImage('Saas', { title, description, headline: 'Блог' })
     />
 
     <B24PageBody>
-      <B24BlogPosts><B24BlogPost
+      <B24BlogPosts class="dark:[&_img]:brightness-80"><B24BlogPost
 v-for="(post, index) in posts" :key="post.path"
       :title="post.title" :description="post.description" :to="post.path" :date="post.date"
       :authors="post.authors" :badge="post.badge.label" :image="post.image"

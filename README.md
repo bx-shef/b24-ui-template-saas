@@ -1,5 +1,7 @@
 # SaaS · Битрикс24 UI
 
+«Маршрут» — шаблон SaaS на Nuxt и Битрикс24 UI для компаний выездного сервиса. Диспетчеры и руководители могут сравнить тарифы, проверить демоформы и изучить инструкции по работе с заявками.
+
 [![SaaS — готовый шаблон приложения](screenshots/readme-cover.webp)](https://saas.templates.bx-shef.by/)
 
 ![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
