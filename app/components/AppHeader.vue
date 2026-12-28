@@ -96,6 +96,7 @@ const items = computed(() => [
     <template #body>
       <TemplateTools class="mb-3 sm:hidden" />
       <B24NavigationMenu
+        aria-label="Основные разделы"
         :items="items"
         orientation="vertical"
         class="-mx-2.5"
