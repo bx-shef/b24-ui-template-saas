@@ -6,7 +6,7 @@
 
 Сайт сервиса с тарифами, статьями и демонстрационными формами. На /pricing смените период и проверьте перерасчёт цен в BYN. На /signup отправьте пустую форму и исправьте ошибку по подсказке. Регистрация демонстрационная, реальный аккаунт не создаётся.
 
-[Публичное демо](https://saas.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
+[Оригинал Nuxt UI для сравнения](https://github.com/nuxt-ui-templates/saas/tree/68a523f70c56452a7aa72debdf930fc84ae82ab1) · [Публичное демо](https://saas.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
 
 ## Архитектура и зависимости
 
@@ -34,7 +34,7 @@ npm run build
 
 Создайте ветку от актуальной `main`. Следуйте [правилам проекта](../AGENTS.md), приложите результаты проверки к PR. После ревью и успешного CI изменения попадают в `main`.
 
-[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). В [манифесте стенда](https://saas.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-saas/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
+[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). Сборка заменяет [локальную заготовку](../template-build.json). В [манифесте стенда](https://saas.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-saas/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
 
 ## Открытые задачи
 
