@@ -60,7 +60,7 @@ const items = computed(() => [
       <TemplateTools class="hidden sm:block" />
     </template>
 
-    <B24NavigationMenu :items="items" />
+    <B24NavigationMenu aria-label="Основные разделы" :items="items" />
 
     <template #right>
       <B24ColorModeButton />
@@ -96,6 +96,7 @@ const items = computed(() => [
     <template #body>
       <TemplateTools class="mb-3 sm:hidden" />
       <B24NavigationMenu
+        aria-label="Основные разделы"
         :items="items"
         orientation="vertical"
         class="-mx-2.5"
