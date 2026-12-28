@@ -37,7 +37,23 @@ async function verify(browser, width, colorScheme) {
         }, await icon.elementHandle())
       }
     }
+    async function checkAir(button, primary) {
+      const colors = await button.evaluate((element, filled) => {
+        const style = getComputedStyle(element)
+        const token = name => style.getPropertyValue(name).trim()
+        return {
+          background: token('--ui-btn-background'),
+          color: token('--ui-btn-color'),
+          expectedBackground: token(filled ? '--ui-color-accent-main-primary-alt' : '--ui-color-design-tinted-bg'),
+          expectedColor: token(filled ? '--ui-color-design-filled-content' : '--ui-color-design-tinted-content')
+        }
+      }, primary)
+      assert.ok(colors.expectedBackground && colors.expectedColor)
+      assert.equal(colors.background, colors.expectedBackground)
+      assert.equal(colors.color, colors.expectedColor)
+    }
     await visit('/')
+    await checkAir(page.getByRole('link', { name: 'Сравнить тарифы', exact: true }).first(), true)
     await checkIcons(['outline-product', 'outline-shield', 'outline-developer-resources', 'outline-stress', 'outline-moon', 'outline-earth', 'outline-palette', 'lucide:accessibility', 'outline-search', 'outline-circle-check', 'outline-settings'])
 
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
@@ -58,6 +74,8 @@ async function verify(browser, width, colorScheme) {
     async function checkPlans(cycle) {
       const links = page.locator('a[href*="/signup?plan="]')
       assert.equal(await links.count(), 3)
+      await checkAir(links.and(page.locator('.--style-filled')), true)
+      await checkAir(links.and(page.locator('.--style-tinted')).first(), false)
       for (const [index, name] of ['Мастер', 'Бригада', 'Сеть участков'].entries()) {
         const url = new URL(await links.nth(index).getAttribute('href'), base)
         assert.equal(url.searchParams.get('plan'), name)
@@ -119,6 +137,7 @@ async function verify(browser, width, colorScheme) {
     await follow('/signup')
     assert.doesNotMatch(await page.title(), /Маршрут · Маршрут/)
     for (const name of ['Google', 'GitHub']) {
+      await checkAir(page.getByRole('button', { name, exact: true }), false)
       await page.getByRole('button', { name, exact: true }).click()
       await page.getByText('Пример входа через ' + name, { exact: true }).first().waitFor()
     }
