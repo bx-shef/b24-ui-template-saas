@@ -88,6 +88,7 @@ useSeoMeta({
           v-for="(item, index) in page.features.items"
           :key="index"
           v-bind="item"
+          :b24ui="{ description: 'text-(--ui-color-base-1)' }"
           spotlight
         />
       </B24PageGrid>
