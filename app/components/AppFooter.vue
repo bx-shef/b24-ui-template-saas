@@ -78,7 +78,7 @@ function onSubmit() {
 
     <template #left>
       <p class="text-muted text-sm">
-        Маршрут · Битрикс24 UI • © {{ new Date().getFullYear() }}
+        Маршрут · Bitrix24 UI • © {{ new Date().getFullYear() }}
       </p>
     </template>
 
