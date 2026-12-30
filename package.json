@@ -41,10 +41,10 @@
       "ws": "8.23.1"
     },
     "@mapbox/node-pre-gyp@2": {
-      "tar": "8.1.0"
+      "tar": "8.2.3"
     },
     "readdir-glob@3": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.31"
     },
     "@bxshefby/icons-json": "$@bxshefby/icons-json"
   }
