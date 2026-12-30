@@ -1,6 +1,8 @@
-# SaaS · Битрикс24 UI
+[Карта проекта](docs/project-map.md)
 
-«Маршрут» — шаблон SaaS на Nuxt и Битрикс24 UI для компаний выездного сервиса. Диспетчеры и руководители могут сравнить тарифы, проверить демоформы и изучить инструкции по работе с заявками.
+# SaaS · Bitrix24 UI
+
+«Маршрут» — шаблон SaaS на Nuxt и Bitrix24 UI для компаний выездного сервиса. Диспетчеры и руководители могут сравнить тарифы, проверить демоформы и изучить инструкции по работе с заявками.
 
 [![SaaS — готовый шаблон приложения](screenshots/readme-cover.webp)](https://saas.templates.bx-shef.by/)
 
@@ -43,7 +45,7 @@ node .output/server/index.mjs
 
 ## Устройство шаблона
 
-Маршруты, макеты, типы коллекций и структура маркетинговой страницы перенесены из upstream. Используются B24PageHero, B24PageSection, B24PageCard, B24PageCTA, B24AuthForm, B24ContentSearch и другие компоненты B24. Тарифы используют B24PricingPlans и B24PricingPlan, блог — B24BlogPosts и B24BlogPost, журнал обновлений — B24ChangelogVersions и B24ChangelogVersion. Дерево документации выводит B24ContentNavigation. Эти компоненты входят в Битрикс24 UI 2.20.0.
+Маршруты, макеты, типы коллекций и структура маркетинговой страницы перенесены из upstream. Используются B24PageHero, B24PageSection, B24PageCard, B24PageCTA, B24AuthForm, B24ContentSearch и другие компоненты B24. Тарифы используют B24PricingPlans и B24PricingPlan, блог — B24BlogPosts и B24BlogPost, журнал обновлений — B24ChangelogVersions и B24ChangelogVersion. Дерево документации выводит B24ContentNavigation. Эти компоненты входят в Bitrix24 UI 2.20.0.
 
 [Снимок мобильного экрана](screenshots/mobile.png) · [Шаблоны](https://b24-ui.bx-shef.by/templates/) · [Библиотека UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/)
 
